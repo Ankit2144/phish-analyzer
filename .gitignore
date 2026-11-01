@@ -1,0 +1,10 @@
+# Secrets - API keys live here
+.env
+
+# Email samples and generated reports (may contain sensitive data)
+samples/
+reports/
+
+# Python virtual environment and cache files
+.venv/
+__pycache__/
