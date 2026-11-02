@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Phishing report - phishing.eml</title>
+<style>
+body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #1f2328; background: #ffffff; }
+h1 { margin-bottom: 4px; } h2 { margin-top: 28px; border-bottom: 1px solid #d0d7de; padding-bottom: 4px; }
+.verdict { display: inline-block; padding: 8px 16px; border-radius: 6px; font-size: 22px; font-weight: bold; color: #fff; }
+.malicious { background: #cf222e; } .suspicious { background: #bf8700; } .clean { background: #1a7f37; }
+.tag { display: inline-block; min-width: 80px; padding: 1px 6px; border-radius: 4px; font-size: 12px; color: #fff; text-align: center; }
+.tag.note { background: #57606a; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { border: 1px solid #d0d7de; padding: 6px 8px; text-align: left; vertical-align: top; word-break: break-all; }
+th { background: #f6f8fa; }
+ul { padding-left: 20px; } li { margin: 4px 0; }
+.muted { color: #57606a; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>Phishing analysis report</h1>
+<p class="muted">File: phishing.eml &middot; Analyzed: 2026-11-02 22:21:57</p>
+<p class="muted">Subject: Urgent: your account will be locked in 24 hours</p>
+<div class="verdict suspicious">Suspicious</div>
+
+<h2>Reasons</h2>
+<ul><li><span class='tag suspicious'>SUSPICIOUS</span> SPF result is &#x27;softfail&#x27;.</li><li><span class='tag suspicious'>SUSPICIOUS</span> DKIM result is &#x27;fail&#x27;.</li><li><span class='tag suspicious'>SUSPICIOUS</span> DMARC result is &#x27;fail&#x27;.</li><li><span class='tag suspicious'>SUSPICIOUS</span> A lower Authentication-Results header (from relay[.]example[.]net) says spf=pass, but mx.google.com says spf=softfail. Lower headers can be faked.</li><li><span class='tag suspicious'>SUSPICIOUS</span> A lower Authentication-Results header (from relay[.]example[.]net) says dkim=pass, but mx.google.com says dkim=fail. Lower headers can be faked.</li><li><span class='tag suspicious'>SUSPICIOUS</span> A lower Authentication-Results header (from relay[.]example[.]net) says dmarc=pass, but mx.google.com says dmarc=fail. Lower headers can be faked.</li><li><span class='tag suspicious'>SUSPICIOUS</span> Reply-To domain example[.]org differs from From domain example[.]com. Replies would go somewhere else.</li><li><span class='tag suspicious'>SUSPICIOUS</span> Return-Path domain mailer[.]example[.]net differs from From domain example[.]com and DMARC did not pass.</li><li><span class='tag suspicious'>SUSPICIOUS</span> Link text shows www[.]example[.]com but the link really goes to login[.]example[.]net.</li><li><span class='tag note'>NOTE</span> Sender IP 198.51.100.23 is not a public internet address.</li></ul>
+
+<h2>Not checked</h2>
+<ul><li>file 3bee516e97199c6134ae557a6307d76e60443e52b6d6cdd9d6848f434a4a9099 - VirusTotal: offline mode</li><li>domain example[.]com - VirusTotal: offline mode</li><li>domain mailer[.]example[.]net - VirusTotal: offline mode</li><li>domain example[.]org - VirusTotal: offline mode</li><li>domain login[.]example[.]net - VirusTotal: offline mode</li><li>domain track[.]example[.]net - VirusTotal: offline mode</li><li>domain www[.]example[.]com - VirusTotal: offline mode</li><li>url hxxp://login[.]example[.]net/verify?id=12345 - VirusTotal: offline mode</li><li>url hxxp://track[.]example[.]net/open[.]gif - VirusTotal: offline mode</li><li>url hxxps://www[.]example[.]com/account - VirusTotal: offline mode</li></ul>
+
+<h2>MITRE ATT&amp;CK</h2>
+<table><tr><th>Technique</th><th>Name</th></tr><tr><td>T1566</td><td>Phishing</td></tr><tr><td>T1566.001</td><td>Spearphishing Attachment</td></tr><tr><td>T1566.002</td><td>Spearphishing Link</td></tr></table>
+
+<h2>SPF / DKIM / DMARC</h2>
+
+<table><tr><th>Check</th><th>Result</th></tr><tr><td>SPF</td><td>softfail</td></tr><tr><td>DKIM</td><td>fail</td></tr><tr><td>DMARC</td><td>fail</td></tr></table>
+
+<h2>Sender domains</h2>
+<table><tr><th>Header</th><th>Domain</th></tr><tr><td>From</td><td>example[.]com</td></tr><tr><td>Reply-To</td><td>example[.]org</td></tr><tr><td>Return-Path</td><td>mailer[.]example[.]net</td></tr></table>
+
+<h2>Received hops</h2>
+<p class="muted">Only the hop where your provider accepted the email is trusted. Lower hops can be faked by the sender.</p>
+<table><tr><th>Trust</th><th>IP</th><th>Received header</th></tr><tr><td>Verified (accepted by provider)</td><td>198[.]51[.]100[.]23</td><td>from mailer[.]example[.]net (mailer[.]example[.]net[.] [198[.]51[.]100[.]23]) by mx[.]google[.]com with ESMTPS id demo1abc for &lt;user@example[.]org&gt;; Mon, 2 Nov 2026 09:15:03 -0800 (PST)</td></tr><tr><td>Unverified</td><td>192[.]0[.]2[.]55</td><td>from secure[.]example[.]com ([192[.]0[.]2[.]55]) by mailer[.]example[.]net; Mon, 2 Nov 2026 09:15:01 -0800</td></tr></table>
+
+<h2>Indicators and lookups</h2>
+<table><tr><th>Type</th><th>Value (defanged)</th><th>VirusTotal</th><th>AbuseIPDB</th></tr><tr><td>file</td><td>3bee516e97199c6134ae557a6307d76e60443e52b6d6cdd9d6848f434a4a9099</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>example[.]com</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>mailer[.]example[.]net</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>example[.]org</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>login[.]example[.]net</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>track[.]example[.]net</td><td>offline mode</td><td>-</td></tr><tr><td>domain</td><td>www[.]example[.]com</td><td>offline mode</td><td>-</td></tr><tr><td>url</td><td>hxxp://login[.]example[.]net/verify?id=12345</td><td>offline mode</td><td>-</td></tr><tr><td>url</td><td>hxxp://track[.]example[.]net/open[.]gif</td><td>offline mode</td><td>-</td></tr><tr><td>url</td><td>hxxps://www[.]example[.]com/account</td><td>offline mode</td><td>-</td></tr></table>
+
+<h2>Attachments (hashed only, never opened)</h2>
+<table><tr><th>Name</th><th>Type</th><th>Size (bytes)</th><th>SHA-256</th></tr><tr><td>invoice.pdf</td><td>application/pdf</td><td>42</td><td>3bee516e97199c6134ae557a6307d76e60443e52b6d6cdd9d6848f434a4a9099</td></tr></table>
+</body>
+</html>

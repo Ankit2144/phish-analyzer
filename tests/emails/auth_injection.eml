@@ -1,0 +1,16 @@
+Return-Path: <dmarc=pass@mailer.example.net>
+Received: from mailer.example.net (mailer.example.net. [198.51.100.40])
+        by mx.google.com with ESMTPS id test1
+        for <user@example.org>; Mon, 2 Nov 2026 10:00:00 -0800 (PST)
+Authentication-Results: mx.google.com;
+       spf=softfail (google.com: domain of dmarc=pass@mailer.example.net does not designate 198.51.100.40 as permitted sender) smtp.mailfrom=dmarc=pass@mailer.example.net;
+       dmarc=fail (p=REJECT sp=REJECT dis=QUARANTINE) header.from=example.com
+From: "Example Support" <support@example.com>
+To: user@example.org
+Subject: Test: fake dmarc=pass hidden in the sender address
+Date: Mon, 2 Nov 2026 10:00:00 -0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+FAKE test email. The sender address contains "dmarc=pass" to try to
+trick the analyzer. The real DMARC result is fail.

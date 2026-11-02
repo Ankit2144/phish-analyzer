@@ -11,6 +11,10 @@ TWO_PART_SUFFIXES = {
 }
 
 
+# A normal domain name: letters, digits and dashes separated by dots.
+DOMAIN_PATTERN = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
+
+
 def clean(value):
     """Turn a header value into one line with single spaces."""
     return " ".join(str(value).split())
@@ -22,6 +26,11 @@ def base_domain(domain):
     if len(parts) >= 3 and ".".join(parts[-2:]) in TWO_PART_SUFFIXES:
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
+
+
+def is_domain(text):
+    """Return True if the text is a normal domain name like 'mail.example.com'."""
+    return len(text) <= 253 and DOMAIN_PATTERN.fullmatch(text) is not None
 
 
 def is_ip(text):
@@ -45,3 +54,8 @@ def defang(text):
     """Make a URL, domain or IP safe to show: 'http' -> 'hxxp', '.' -> '[.]'."""
     text = re.sub(r"^http", "hxxp", text, flags=re.IGNORECASE)
     return text.replace(".", "[.]")
+
+
+def printable(text):
+    """Replace control characters (like terminal escape codes) with '?' so text is safe to print."""
+    return "".join(ch if ch.isprintable() else "?" for ch in str(text))

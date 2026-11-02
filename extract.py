@@ -56,11 +56,19 @@ def unique(items):
 
 
 def url_host(url):
-    """Return the host name of a URL in lowercase, or '' if it can't be read."""
+    """Return the host name of a URL in lowercase, or '' if it can't be read.
+
+    Non-English domain names are turned into their "xn--" form, which is
+    what lookup services use and which shows look-alike letters clearly.
+    """
     try:
-        return (urlparse(url).hostname or "").lower()
+        host = (urlparse(url).hostname or "").lower()
     except ValueError:
         return ""
+    try:
+        return host.encode("idna").decode("ascii")
+    except UnicodeError:
+        return host
 
 
 def find_urls(text):

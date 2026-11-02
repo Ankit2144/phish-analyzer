@@ -1,0 +1,15 @@
+Received: from relay.example.net ([198.51.100.77])
+        by mx.google.com.example.net with SMTP id fake1;
+        Mon, 2 Nov 2026 11:00:02 -0800
+Authentication-Results: mx.google.com.example.net; spf=pass; dkim=pass; dmarc=pass
+Received: from trusted.example.com ([192.0.2.88])
+        by relay.example.net; Mon, 2 Nov 2026 11:00:01 -0800
+From: "Example IT" <it@example.com>
+Reply-To: it-desk@example.org
+To: user@example.org
+Subject: Test: forged provider hop and forged auth results
+Date: Mon, 2 Nov 2026 11:00:00 -0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+FAKE test email. None of these headers were added by mx.google.com.
