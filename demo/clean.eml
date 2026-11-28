@@ -1,0 +1,39 @@
+Return-Path: <bounces@mail.example.com>
+Received: by 2002:a05:6000:1f8a::2 with SMTP id demo2;
+        Mon, 2 Nov 2026 08:00:04 -0800 (PST)
+Received: from mail.example.com (mail.example.com. [203.0.113.10])
+        by mx.google.com with ESMTPS id demo2abc
+        for <user@example.org>; Mon, 2 Nov 2026 08:00:03 -0800 (PST)
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@example.com header.s=s1;
+       spf=pass (google.com: domain of bounces@mail.example.com designates 203.0.113.10 as permitted sender) smtp.mailfrom=bounces@mail.example.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=example.com
+From: "Example News" <news@example.com>
+To: user@example.org
+Subject: Your November newsletter
+Date: Mon, 2 Nov 2026 08:00:00 -0800
+Message-ID: <demo-clean-1@mail.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="DEMO-CLEAN"
+
+This is a FAKE demo email for testing the analyzer. All names are made up.
+
+--DEMO-CLEAN
+Content-Type: text/plain; charset="utf-8"
+
+Hello,
+
+Here is this month's newsletter: https://www.example.com/news
+
+Unsubscribe: https://www.example.com/unsubscribe
+
+--DEMO-CLEAN
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hello,</p>
+<p><a href="https://www.example.com/news">Read the newsletter</a></p>
+<p><a href="https://www.example.com/unsubscribe">www.example.com/unsubscribe</a></p>
+</body></html>
+
+--DEMO-CLEAN--

@@ -1,0 +1,59 @@
+Return-Path: <bounce@mailer.example.net>
+Received: by 2002:a05:6000:1f8a::1 with SMTP id demo1;
+        Mon, 2 Nov 2026 09:15:04 -0800 (PST)
+Received: from mailer.example.net (mailer.example.net. [198.51.100.23])
+        by mx.google.com with ESMTPS id demo1abc
+        for <user@example.org>; Mon, 2 Nov 2026 09:15:03 -0800 (PST)
+Authentication-Results: mx.google.com;
+       dkim=fail header.i=@example.com header.s=s1;
+       spf=softfail (google.com: domain of bounce@mailer.example.net does not designate 198.51.100.23 as permitted sender) smtp.mailfrom=bounce@mailer.example.net;
+       dmarc=fail (p=REJECT sp=REJECT dis=QUARANTINE) header.from=example.com
+Authentication-Results: relay.example.net; spf=pass; dkim=pass; dmarc=pass
+Received: from secure.example.com ([192.0.2.55])
+        by mailer.example.net; Mon, 2 Nov 2026 09:15:01 -0800
+From: "Example Bank Security" <security@example.com>
+Reply-To: <account-help@example.org>
+To: user@example.org
+Subject: Urgent: your account will be locked in 24 hours
+Date: Mon, 2 Nov 2026 09:15:00 -0800
+Message-ID: <demo-phish-1@mailer.example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="DEMO-PHISH"
+
+This is a FAKE demo email for testing the analyzer. All names are made up.
+
+--DEMO-PHISH
+Content-Type: multipart/alternative; boundary="DEMO-ALT"
+
+--DEMO-ALT
+Content-Type: text/plain; charset="utf-8"
+
+Dear customer,
+
+We noticed unusual activity. Verify your account within 24 hours:
+http://login.example.net/verify?id=12345
+
+Example Bank Security
+
+--DEMO-ALT
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Dear customer,</p>
+<p>We noticed unusual activity. Verify your account within 24 hours:</p>
+<p><a href="http://login.example.net/verify?id=12345">https://www.example.com/account</a></p>
+<p><img src="http://track.example.net/open.gif" alt=""></p>
+<script>alert("this must never run")</script>
+<p>Example Bank Security</p>
+</body></html>
+
+--DEMO-ALT--
+
+--DEMO-PHISH
+Content-Type: application/pdf; name="invoice.pdf"
+Content-Disposition: attachment; filename="invoice.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKRmFrZSBkZW1vIGZpbGUgLSBub3QgYSByZWFsIFBERi4K
+
+--DEMO-PHISH--

@@ -88,8 +88,9 @@ def build_html(result):
     ]
 
     sender = result["sender"]
-    hop_rows = [("Verified (accepted by provider)", defang(sender["ip"] or "unknown"), sender["hop"] or "(not found)")]
-    hop_rows += [("Unverified", defang(h["ip"] or "-"), h["header"]) for h in sender["unverified"]]
+    hop_rows = [("Verified (accepted by provider)", defang(sender["ip"] or "unknown"),
+                 defang(sender["hop"] or "(not found)"))]
+    hop_rows += [("Unverified", defang(h["ip"] or "-"), defang(h["header"])) for h in sender["unverified"]]
 
     indicator_rows = [(row["type"], defang(row["value"]), row["vt"]["detail"],
                        row["abuse"]["detail"] if row["abuse"] else "-") for row in result["indicators"]]

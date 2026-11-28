@@ -23,12 +23,25 @@ def authserv_id(header):
 
 
 def parse_auth_results(header):
-    """Read the spf=, dkim= and dmarc= results from one Authentication-Results header."""
+    """Read the spf=, dkim= and dmarc= results from one Authentication-Results header.
+
+    The sender controls parts of this header (their address, comments), so
+    "quoted text" and (comments) are removed first, and a result only counts
+    at the start of a ;-separated part. This stops a fake "dmarc=pass" hidden
+    in an address like dmarc=pass@example.com from being believed.
+    """
+    text = re.sub(r'"[^"]*"', "", header)
+    while True:  # remove (comments), innermost first, until none are left
+        without_comments = re.sub(r"\([^()]*\)", "", text)
+        if without_comments == text:
+            break
+        text = without_comments
+
     results = {}
-    for method, result in re.findall(r"\b(spf|dkim|dmarc)\s*=\s*([a-z]+)", header, re.IGNORECASE):
-        method = method.lower()
-        if method not in results:  # keep the first result for each method
-            results[method] = result.lower()
+    for part in text.split(";")[1:]:  # part 0 is the server name
+        match = re.match(r"\s*(spf|dkim|dmarc)\s*=\s*([a-z]+)", part, re.IGNORECASE)
+        if match and match.group(1).lower() not in results:  # keep the first result for each method
+            results[match.group(1).lower()] = match.group(2).lower()
     return results
 
 
@@ -134,7 +147,8 @@ def find_sender_ip(msg, findings):
 
     accept_index = None
     for index, header in enumerate(received):
-        if re.search(r"\bby\s+" + re.escape(PROVIDER_HOST) + r"\b", header, re.IGNORECASE):
+        # "(?![\w.-])" makes sure a fake name like mx.google.com.example.net doesn't match
+        if re.search(r"\bby\s+" + re.escape(PROVIDER_HOST) + r"(?![\w.-])", header, re.IGNORECASE):
             accept_index = index
             break
 
